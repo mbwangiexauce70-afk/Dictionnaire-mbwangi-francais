@@ -1,4 +1,4 @@
-const CACHE_NAME = "mbwangi-dico-v1";
+const CACHE_NAME = "mbwangi-dico-v2";
 const FILES = [
   "./",
   "./index.html",
