@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MBWANGI Dictionnaire</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#3949ab">
+</head>
+<body>
+
+<!-- BARRE DU HAUT - BLEUE -->
+<header class="topbar">
+  <button class="btn-menu" onclick="ouvrirMenu()">☰</button>
+  <div class="titre">🇫🇷 Français</div>
+  <button class="btn-search" onclick="ouvrirRecherche()">🔍</button>
+</header>
+
+<!-- BARRE DE RECHERCHE - CACHÉE -->
+<div id="barreRecherche" class="barre-recherche" style="display:none">
+  <button onclick="fermerRecherche()">←</button>
+  <input type="text" id="recherche" placeholder="a" onkeyup="chercher()" autofocus>
+  <button onclick="effacerRecherche()">✕</button>
+</div>
+
+<!-- MENU LATERAL NOIR - COMME SUR LA PHOTO -->
+<div id="overlay" onclick="fermerMenu()"></div>
+<nav id="menu" class="menu">
+  <button onclick="afficherSection('historique')">🕒 Historique</button>
+  <button onclick="afficherSection('favoris')">⭐ Marque-pages</button>
+  <button onclick="afficherSection('notes')">📋 Notes</button>
+  <button onclick="afficherSection('aleatoire')">🔀 Mot aléatoire</button>
+  <button onclick="afficherSection('parametres')">🔧 Paramètres</button>
+  <button onclick="sauvegarder()">⬆️ Sauvegarder</button>
+  <button onclick="restaurer()">⬇️ Restaurer</button>
+  <button onclick="afficherSection('aide')">❓ Aide</button>
+  <button onclick="quitter()">✕ Quitter</button>
+</nav>
+
+<!-- CONTENU PRINCIPAL -->
+<main id="contenu">
+
+  <!-- ACCUEIL - COMME PHOTO 2 et 3 -->
+  <div id="accueil">
+    <div class="menu-accueil">
+      <button onclick="motDuJour()"><span class="icone">📅</span> Le mot du jour</button>
+      <button onclick="afficherSection('historique')"><span class="icone">🕒</span> Historique</button>
+      <button onclick="afficherSection('favoris')"><span class="icone">⭐</span> Marque-pages</button>
+      <button onclick="afficherSection('index')"><span class="icone">AZ</span> Index des mots</button>
+      <button onclick="afficherSection('aleatoire')"><span class="icone">🔀</span> Mot aléatoire</button>
+    </div>
+    <div id="motDuJourBox"></div>
+  </div>
+
+  <!-- LISTE DES MOTS -->
+  <div id="liste"></div>
+  <div id="compteur"></div>
+
+  <!-- HISTORIQUE -->
+  <div id="section-historique" class="section" style="display:none">
+    <h2>🕒 Historique</h2>
+    <p>Les mots que tu as déjà cherchés.</p>
+    <div id="liste-historique"></div>
+    <button onclick="effacerHistorique()">Effacer l'historique</button>
+  </div>
+
+  <!-- FAVORIS -->
+  <div id="section-favoris" class="section" style="display:none">
+    <h2>⭐ Marque-pages</h2>
+    <div id="liste-favoris"></div>
+  </div>
+
+  <!-- NOTES -->
+  <div id="section-notes" class="section" style="display:none">
+    <h2>📋 Notes</h2>
+    <textarea id="zoneNotes" placeholder="Écris tes notes ici... Ex: Je dois apprendre le mot courage" rows="6"></textarea>
+    <button onclick="sauverNotes()">Enregistrer mes notes</button>
+    <p id="msgNotes"></p>
+  </div>
+
+  <!-- INDEX -->
+  <div id="section-index" class="section" style="display:none">
+    <h2>AZ Index des mots</h2>
+    <div id="alphabet"></div>
+    <div id="liste-index"></div>
+  </div>
+
+  <!-- ALEATOIRE -->
+  <div id="section-aleatoire" class="section" style="display:none">
+    <h2>🔀 Mot aléatoire</h2>
+    <button onclick="motAleatoire()">🎲 Tirer un mot au hasard</button>
+    <div id="mot-aleatoire"></div>
+  </div>
+
+  <!-- PARAMETRES -->
+  <div id="section-parametres" class="section" style="display:none">
+    <h2>🔧 Paramètres</h2>
+    <label>Taille du texte :</label><br>
+    <button onclick="changerTaille(14)">Petit</button>
+    <button onclick="changerTaille(17)">Moyen</button>
+    <button onclick="changerTaille(20)">Grand</button>
+    <br><br>
+    <label>Voix audio :</label><br>
+    <button onclick="changerVitesse(0.7)">Lent</button>
+    <button onclick="changerVitesse(1)">Normal</button>
+  </div>
+
+  <!-- AIDE -->
+  <div id="section-aide" class="section" style="display:none">
+    <h2>❓ Aide</h2>
+    <p><b>1.</b> Tape un mot dans la recherche pour le trouver.<br>
+    <b>2.</b> Clique sur ⭐ pour mettre en favori.<br>
+    <b>3.</b> Clique sur 🔊 pour écouter.<br>
+    <b>4.</b> Utilise Index pour voir tous les mots par lettre A-Z.</p>
+  </div>
+
+  <!-- A PROPOS -->
+  <section class="apropos">
+    <img src="icon-512.png" class="photo-profil">
+    <h2>À propos</h2>
+    <p>Application créée le <b>12 Novembre 2026</b></p>
+    <h3>Ing. MBWANGI CP KIVANGA</h3>
+    <p>Né le <b>13 Décembre 2004</b> à Kinshasa, RDC.<br>
+    Ingénieur Concepteur et Analyste Programmeur.<br>
+    Développeur Web et Applications. Infographiste.<br>
+    L2 Informatique - EIFI, Gombe.<br><br>
+    <i>"Sans Dieu je ne peux rien - Jean 15:5"</i> <br>@🟠Mbwangiexauce70@gmail.com @fecebook : Ingénieur cp Mbwangi Kivanga Exauce <br> 📞Whatsaap: 0834209244</p>
+  </section>
+
+</main>
+
+<input type="file" id="inputRestaurer" style="display:none" onchange="lireFichier(event)">
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js"));
+}
+</script>
+</body>
+</html>
